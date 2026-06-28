@@ -1,0 +1,7 @@
+fastapi==0.136.1
+uvicorn==0.46.0
+PyMuPDF==1.27.2.3
+pdfminer.six==20251230
+httpx==0.28.1
+pydantic==2.11.1
+jieba==0.42.1

@@ -1,0 +1,45 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__filesystem__directory_tree",
+      "Bash(pip install *)",
+      "Bash(python -m pip install -r requirements.txt)",
+      "Bash(python -c \"import fastapi; import uvicorn; print\\('fastapi+uvicorn OK'\\)\")",
+      "Bash(python -c \"import jieba; import httpx; import pydantic; print\\('all deps OK'\\)\")",
+      "Bash(python -m uvicorn app.main:app --host 127.0.0.1 --port 8011)",
+      "Bash(curl -s http://127.0.0.1:8011/health)",
+      "Bash(set PYTHONIOENCODING=utf8)",
+      "mcp__playwright__browser_navigate",
+      "mcp__playwright__browser_console_messages",
+      "Bash(curl -s -X POST http://127.0.0.1:8011/api/hot/fetch)",
+      "mcp__playwright__browser_take_screenshot",
+      "mcp__playwright__browser_click",
+      "mcp__playwright__browser_snapshot",
+      "mcp__playwright__browser_wait_for",
+      "Bash(curl -s -X POST http://127.0.0.1:8011/api/generate/article -H \"Content-Type: application/json\" -d '{\"hot_topic\":\"AI时代的教育变革\",\"template_id\":\"counter_insight\",\"target_platforms\":[\"公众号\"]}')",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\('article_id:', d.get\\('article_id'\\)\\); print\\('content length:', len\\(d.get\\('content',''\\)\\)\\); print\\('platform_versions:', list\\(d.get\\('platform_versions',{}\\).keys\\(\\)\\)\\); print\\('note:', d.get\\('note',''\\)\\)\")",
+      "Bash(curl -s -X POST http://127.0.0.1:8011/api/generate/article -H \"Content-Type: application/json\" -d \"{\\\\\"hot_topic\\\\\":\\\\\"AI测试\\\\\",\\\\\"template_id\\\\\":\\\\\"counter_insight\\\\\",\\\\\"target_platforms\\\\\":[\\\\\"公众号\\\\\"]}\")",
+      "Bash(python -c ' *)",
+      "mcp__playwright__browser_type",
+      "mcp__playwright__browser_run_code_unsafe",
+      "Bash(curl -s http://localhost:9380/api/v1/datasets -H \"Authorization: Bearer $\\(grep RAGFLOW_API_KEY c:/Users/25714/Desktop/项目/wanweigang-kb/.env)",
+      "Bash(python scripts/setup_ragflow_kb.py)",
+      "Bash(curl -s http://localhost:11434/api/tags)",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); [print\\(m['name']\\) for m in d.get\\('models',[]\\)]\")",
+      "Bash(curl -s http://127.0.0.1:8011/openapi.json)",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); paths=[p for p in d['paths'] if 'pdf' in p.lower\\(\\)]; print\\('PDF endpoints:', paths\\)\")",
+      "Bash(ls \"C:/Users/25714/Desktop/总结/个人知识整理/365本听书内容整理/万维刚/逻辑思维100讲/\" 2>/dev/null | head -3)",
+      "Read(//c/Users/25714/Desktop/总结/个人知识整理/365本听书内容整理/万维刚/逻辑思维100讲/**)",
+      "mcp__playwright__browser_file_upload",
+      "Bash(cp \"C:/Users/25714/Desktop/总结/个人知识整理/365本听书内容整理/万维刚/逻辑思维100讲/wwg000发刊词：现代精英的思维武器库.pdf\" \"c:/Users/25714/Desktop/项目/wanweigang-kb/test_upload.pdf\")",
+      "Bash(echo \"=== 逻辑思维100讲 ===\" && ls \"C:/Users/25714/Desktop/总结/个人知识整理/365本听书内容整理/万维刚/逻辑思维100讲/\" 2>/dev/null | wc -l && echo \"=== 精英日课第四季 ===\" && ls \"C:/Users/25714/Desktop/总结/个人知识整理/365本听书内容整理/万维刚/万维钢·精英日课（整理版）/第四季/PDF/\" 2>/dev/null | wc -l && echo \"=== 精英日课第五季 ===\" && ls \"C:/Users/25714/Desktop/总结/个人知识整理/365本听书内容整理/万维刚/万维钢·精英日课（整理版）/第五季/PDF/\" 2>/dev/null | wc -l)",
+      "Read(//c/Users/25714/Desktop/总结/个人知识整理/365本听书内容整理/万维刚/万维钢·精英日课（整理版）/第四季/PDF/**)",
+      "Read(//c/Users/25714/Desktop/总结/个人知识整理/365本听书内容整理/万维刚/万维钢·精英日课（整理版）/第五季/PDF/**)",
+      "Bash(python scripts/ingest.py --all --ragflow)",
+      "Bash(python scripts/sync_ragflow.py)"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\25714\\Desktop\\总结\\个人知识整理\\365本听书内容整理\\万维刚\\逻辑思维100讲"
+    ]
+  }
+}

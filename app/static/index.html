@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>万维钢知识共振系统</title>
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="/static/conn-panel.js"></script>
+<style>
+:root {
+  --bg: #0d1117;
+  --bg2: #161b22;
+  --card: #1c2333;
+  --border: #30363d;
+  --accent: #6c5ce7;
+  --accent2: #00cec9;
+  --accent3: #fd79a8;
+  --text: #f0f0f5;
+  --text2: #8b949e;
+  --success: #2ea043;
+  --warn: #d29922;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ===== Top Bar ===== */
+.topbar {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: sticky; top:0; z-index:100;
+}
+.topbar .logo { font-weight:700; font-size:17px; color:var(--accent); letter-spacing:1px; }
+.topbar .subtitle { color:var(--text2); font-size:12px; }
+.topbar .spacer { flex:1; }
+.topbar .stats { display:flex; gap:20px; font-size:12px; color:var(--text2); }
+.topbar .stats .num { color:var(--accent2); font-weight:600; font-variant-numeric:tabular-nums; }
+
+/* ===== Nav Tabs ===== */
+.nav {
+  display: flex;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  gap: 0;
+}
+.nav-btn {
+  padding: 11px 22px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text2);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex; align-items: center; gap: 6px;
+}
+.nav-btn:hover { color: var(--text); background: rgba(255,255,255,0.03); }
+.nav-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  background: rgba(108,92,231,0.06);
+}
+
+/* ===== Main Content ===== */
+.main { max-width: 1320px; margin: 0 auto; padding: 20px 24px; }
+.view { display: none; }
+.view.active { display: block; }
+
+/* ===== Cards ===== */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 14px;
+}
+.card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--accent); color: white;
+  border: none; border-radius: 6px;
+  padding: 8px 18px; font-size: 13px; cursor: pointer;
+  transition: opacity 0.15s; white-space: nowrap;
+}
+.btn:hover { opacity: 0.85; }
+.btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.btn-sm {
+  padding: 5px 12px; font-size: 11px;
+  background: var(--border); color: var(--text);
+  border: none; border-radius: 5px; cursor: pointer;
+}
+.btn-sm:hover { background: var(--accent); color: white; }
+.btn-outline {
+  background: transparent; border: 1px solid var(--border); color: var(--text2);
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ===== Input ===== */
+input, textarea {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 14px;
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.15s;
+}
+input:focus, textarea:focus { border-color: var(--accent); }
+.input-row { display:flex; gap:8px; align-items:center; }
+
+/* ===== Article Items ===== */
+.article-list { display:flex; flex-direction:column; gap:4px; }
+.article-item {
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 9px 12px;
+  background: var(--bg);
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.article-item:hover { border-color: var(--accent); }
+.article-item .title { font-size: 12px; }
+.article-item .meta { font-size: 11px; color: var(--text2); }
+.article-item .tags { display:flex; gap:3px; flex-wrap:wrap; }
+.tag {
+  font-size: 10px; padding: 1px 6px; border-radius: 3px;
+  background: var(--accent); color: white; opacity: 0.8; white-space: nowrap;
+}
+
+/* ===== Topic Grid ===== */
+.grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+@media (max-width:900px) { .grid-3 { grid-template-columns:1fr; } }
+.topic-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  transition: all 0.15s;
+}
+.topic-card:hover { border-color: var(--accent); transform:translateY(-1px); }
+.topic-card .t-num {
+  display:inline-block; width:20px; height:20px; line-height:20px;
+  text-align:center; border-radius:50%;
+  background: var(--accent); color:white; font-size:10px; font-weight:700;
+  margin-bottom:6px;
+}
+.topic-card .t-title { font-size:13px; font-weight:600; margin-bottom:4px; }
+.topic-card .t-reason { font-size:11px; color:var(--text2); line-height:1.5; }
+.topic-card .t-concepts { margin-top:6px; display:flex; gap:3px; flex-wrap:wrap; }
+.topic-card .t-concepts span {
+  font-size:10px; padding:1px 7px; border-radius:3px;
+  background: var(--accent2); color: var(--bg); font-weight:600;
+}
+.topic-card .t-actions { margin-top:10px; display:flex; gap:6px; }
+
+/* ===== Status Bar ===== */
+.status { font-size:12px; color:var(--text2); padding:4px 0; display:flex; align-items:center; gap:6px; }
+.spinner {
+  display:inline-block; width:14px; height:14px;
+  border:2px solid var(--border); border-top-color:var(--accent);
+  border-radius:50%; animation:spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform:rotate(360deg); } }
+
+/* ===== Connection Panel ===== */
+.conn-panel { font-size:12px; }
+.conn-section { margin-bottom:6px; padding:5px 8px; background:var(--bg); border-radius:5px; }
+.conn-item {
+  display:flex; justify-content:space-between; padding:3px 5px; cursor:pointer;
+  border-radius:3px; transition:background 0.12s;
+}
+.conn-item:hover { background:var(--border); }
+.conn-tag {
+  font-size:10px; padding:2px 7px; border-radius:3px;
+  background:var(--border); color:var(--accent2); cursor:pointer;
+}
+.conn-tag:hover { background:var(--accent); color:white; }
+
+/* ===== Graph ===== */
+.graph-wrap { display:flex; gap:14px; }
+.graph-left {
+  flex:0 0 35%; min-width:280px; max-width:420px;
+  overflow-y:auto; display:none;
+}
+.graph-main { flex:1; min-width:0; }
+.graph-side { flex:0 0 260px; min-width:200px; }
+.graph-container {
+  width:100%; height:520px;
+  background: var(--bg); border-radius:10px; border:1px solid var(--border);
+  position:relative; overflow:hidden;
+}
+.graph-container svg { width:100%; height:100%; }
+.graph-tooltip {
+  position:absolute; background:var(--card); border:1px solid var(--accent);
+  border-radius:6px; padding:8px 12px; font-size:11px;
+  pointer-events:none; display:none; max-width:180px; z-index:10;
+}
+
+/* ===== Import Extraction ===== */
+.import-area {
+  background:var(--bg); border:1px solid var(--border); border-radius:8px;
+  padding:14px; margin-bottom:14px; display:none;
+}
+.import-area textarea {
+  width:100%; min-height:120px; max-height:300px;
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:6px; padding:10px; color:var(--text);
+  font-size:13px; font-family:inherit; resize:vertical;
+  outline:none; transition:border-color 0.15s;
+}
+.import-area textarea:focus { border-color:var(--accent); }
+.extract-result { margin-top:10px; display:none; }
+.extract-result .concept-chip {
+  display:inline-flex; align-items:center; gap:4px;
+  padding:3px 10px; margin:2px; border-radius:4px;
+  font-size:11px; cursor:pointer; transition:all 0.12s;
+  border:1px solid var(--border); user-select:none;
+}
+.extract-result .concept-chip.selected {
+  background:var(--accent); color:white; border-color:var(--accent);
+}
+.extract-result .concept-chip:not(.selected) {
+  background:var(--bg2); color:var(--text2);
+}
+.extract-result .concept-chip:hover { opacity:0.8; }
+.article-viewer {
+  background:var(--card); border:1px solid var(--border); border-radius:10px;
+  padding:14px; font-size:12px; line-height:1.7;
+  height:520px; overflow-y:auto;
+}
+.article-viewer .av-title {
+  font-size:14px; font-weight:600; color:var(--accent);
+  margin-bottom:8px; padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.article-viewer .av-meta {
+  font-size:11px; color:var(--text2); margin-bottom:8px;
+}
+
+/* ===== Platform Tabs ===== */
+.plat-tabs { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:10px; }
+.plat-tab {
+  padding:4px 12px; font-size:11px;
+  background:var(--bg); border:1px solid var(--border);
+  border-radius:4px; color:var(--text2); cursor:pointer;
+}
+.plat-tab.active { border-color:var(--accent); color:var(--accent); background:rgba(108,92,231,0.08); }
+
+/* ===== Misc ===== */
+.badge {
+  display:inline-block; font-size:10px; padding:1px 7px; border-radius:3px;
+  background:rgba(108,92,231,0.15); color:var(--accent);
+}
+.badge-success { background:rgba(46,160,67,0.15); color:var(--success); }
+.badge-warn { background:rgba(210,153,34,0.15); color:var(--warn); }
+.mt-8 { margin-top:8px; }
+.mb-8 { margin-bottom:8px; }
+.flex { display:flex; align-items:center; gap:8px; }
+.flex-wrap { flex-wrap:wrap; }
+.gap-4 { gap:4px; }
+.hide { display:none !important; }
+
+/* ===== P0: highlight animation ===== */
+@keyframes glow-pulse { 0%,100% { filter: drop-shadow(0 0 6px #ffd700); } 50% { filter: drop-shadow(0 0 14px #ffd700); } }
+.graph-highlight { animation: glow-pulse 1.5s ease-in-out infinite; }
+
+/* P0: concept mapping tags on hot cards */
+.concept-map-tag {
+  display:inline-block; font-size:10px; padding:2px 8px; border-radius:3px;
+  background:var(--accent2); color:var(--bg); font-weight:600; cursor:pointer;
+  margin:2px; transition:opacity 0.12s;
+}
+.concept-map-tag:hover { opacity:0.7; }
+.concept-map-loading { font-size:10px; color:var(--text2); }
+
+/* ===== P1: concept action buttons ===== */
+.concept-actions { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:8px; }
+.concept-action-btn {
+  font-size:10px; padding:2px 8px; border-radius:4px;
+  background:var(--bg); border:1px solid var(--border); color:var(--text2); cursor:pointer;
+}
+.concept-action-btn:hover { border-color:var(--accent); color:var(--accent); }
+
+/* P1: concept search */
+.concept-search-area { margin-top:8px; border-top:1px solid var(--border); padding-top:8px; }
+.concept-search-result-item {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:4px 6px; font-size:11px; cursor:pointer; border-radius:4px; transition:background 0.12s;
+}
+.concept-search-result-item:hover { background:var(--bg2); }
+
+/* P1: related concepts */
+.concept-related-item {
+  display:inline-block; font-size:10px; padding:1px 7px; border-radius:3px;
+  background:var(--bg); border:1px solid var(--border); color:var(--accent2); margin:2px; cursor:pointer;
+}
+.concept-related-item:hover { border-color:var(--accent); }
+
+/* ===== P2: article search ===== */
+.article-search-bar { display:flex; gap:4px; align-items:center; margin-bottom:6px; }
+.article-search-input {
+  width:120px; font-size:10px; padding:2px 6px; background:var(--bg);
+  border:1px solid var(--border); border-radius:3px; color:var(--text); outline:none;
+}
+.article-search-input:focus { border-color:var(--accent); }
+.article-search-count { font-size:10px; color:var(--text2); }
+
+/* ===== P2: selection floater ===== */
+.selection-floater {
+  position:fixed; z-index:200; padding:4px 10px; font-size:11px;
+  background:var(--accent); color:white; border:none; border-radius:4px;
+  cursor:pointer; display:none; box-shadow:0 2px 8px rgba(0,0,0,0.3);
+}
+.selection-floater:hover { opacity:0.85; }
+
+</style>
+</head>
+<body>
+
+<!-- ===== Top Bar ===== -->
+<div class="topbar">
+  <span class="logo">✦ 万维钢</span>
+  <span class="subtitle">知识共振系统</span>
+  <div class="spacer"></div>
+  <div class="stats">
+    <span>📄 <span class="num" id="st-articles">-</span></span>
+    <span>🔗 <span class="num" id="st-concepts">-</span></span>
+    <span>📊 <span class="num" id="st-edges">-</span></span>
+    <span>🔥 <span class="num" id="st-hot">0</span></span>
+  </div>
+</div>
+
+<!-- ===== Navigation ===== -->
+<div class="nav">
+  <button class="nav-btn active" data-view="hot">🔥 热点</button>
+  <button class="nav-btn" data-view="graph">🕸️ 图谱</button>
+  <button class="nav-btn" data-view="write">✍️ 创作</button>
+</div>
+
+<!-- ===== Main Content ===== -->
+<div class="main">
+
+<!-- ============== VIEW: 热点 ============== -->
+<div class="view active" id="view-hot">
+  <div class="card">
+    <div class="card-title">🔥 热点监控</div>
+    <p style="font-size:12px;color:var(--text2);margin-bottom:12px;">
+      从10个编辑精选信息源抓取热点，自动匹配万维钢概念，生成3个选题角度
+    </p>
+    <div class="input-row" style="margin-bottom:10px;">
+      <button class="btn" id="btn-fetch" onclick="hotFetch()">📡 抓取热点</button>
+      <button class="btn" id="btn-analyze" onclick="hotAnalyze()" disabled>🔬 分析选题</button>
+      <button class="btn" id="btn-pipeline" onclick="hotPipeline()">⚡ 全管线</button>
+    </div>
+    <div class="status" id="hot-status">就绪</div>
+  </div>
+
+  <!-- 热点列表 -->
+  <div id="hot-list"></div>
+
+  <!-- 热点关联 -->
+  <div id="hot-connections" class="hide"></div>
+</div>
+
+<!-- ============== VIEW: 图谱 ============== -->
+<div class="view" id="view-graph">
+  <div class="card">
+    <div class="card-title">
+      🕸️ 知识图谱
+      <span style="font-size:11px;color:var(--text2);font-weight:normal;">节点=概念 | 边=关联 | 大小=文章数 | 颜色=分类 | 点击查看详情</span>
+      <span style="flex:1"></span>
+      <!-- P1: concept search -->
+      <input type="text" id="concept-search" placeholder="搜索概念..." style="width:140px;font-size:11px;padding:3px 8px;background:var(--bg);border:1px solid var(--border);border-radius:4px;color:var(--text);outline:none;margin-right:4px;">
+      <button class="btn-sm" onclick="searchConcept()" style="margin-right:4px;">🔍</button>
+      <button class="btn-sm" onclick="toggleImport()">📥 导入提取</button>
+      <button class="btn-sm" onclick="document.getElementById('pdf-file-input').click()">📄 导入PDF</button>
+      <input type="file" id="pdf-file-input" accept=".pdf" style="display:none;" onchange="importPdf(this.files[0])">
+      <button class="btn-sm" onclick="resetGraph()">⟲ 重置</button>
+    </div>
+  </div>
+
+  <!-- 导入内容提取区域 -->
+  <div class="import-area" id="import-area">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <div style="font-size:13px;font-weight:600;color:var(--accent2);">📥 导入内容提取</div>
+      <button class="btn-sm" onclick="toggleImport()">✕ 关闭</button>
+    </div>
+    <p style="font-size:11px;color:var(--text2);margin-bottom:8px;">粘贴任意文本，系统自动提取万维钢相关概念并关联到知识图谱中</p>
+    <textarea id="import-text" placeholder="在此粘贴你想导入的内容..."></textarea>
+    <div class="input-row" style="margin-top:8px;">
+      <input type="text" id="import-title" placeholder="文章标题（选填）" style="flex:1;">
+      <button class="btn" onclick="runExtraction()">🔬 提取概念</button>
+    </div>
+    <div class="status" id="import-status"></div>
+    <div class="extract-result" id="extract-result">
+      <div style="font-size:12px;font-weight:600;margin-bottom:6px;">🎯 提取到的概念 <span id="extract-count" style="color:var(--text2);font-weight:normal;"></span></div>
+      <div id="extract-known" style="margin-bottom:6px;"></div>
+      <div id="extract-keywords"></div>
+      <div class="input-row" style="margin-top:8px;">
+        <button class="btn" onclick="importExtractedArticle()" style="background:var(--success);">💾 保存为文章并关联</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="graph-wrap">
+    <div class="graph-left" id="graph-left">
+      <div class="article-viewer" id="article-viewer">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <div class="av-title" id="av-title" style="border:none;margin:0;padding:0;">📄 文章内容</div>
+          <button class="btn-sm" onclick="closeArticleView()">✕ 关闭</button>
+        </div>
+        <div id="av-meta" class="av-meta"></div>
+        <!-- P2: article search -->
+        <div class="article-search-bar">
+          <input type="text" class="article-search-input" id="article-search-input" placeholder="搜索文章内容...">
+          <span class="article-search-count" id="article-search-count"></span>
+        </div>
+        <div id="av-content" style="font-size:12px;line-height:1.8;white-space:pre-wrap;color:var(--text);"></div>
+      </div>
+    </div>
+    <div class="graph-main">
+      <div class="graph-container" id="graph-container">
+        <div class="graph-tooltip" id="graph-tooltip"></div>
+      </div>
+      <div class="status" id="graph-status">加载中...</div>
+    </div>
+    <div class="graph-side">
+      <div class="card" style="padding:14px;">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px;">🔍 概念详情</div>
+        <div id="concept-detail" style="font-size:12px;color:var(--text2);">点击节点查看</div>
+        <div id="concept-related" style="margin-top:8px;"></div>
+        <div id="concept-articles" style="margin-top:10px;"></div>
+        <!-- P1: concept search results -->
+        <div id="concept-search-results" style="margin-top:8px;"></div>
+      </div>
+      <div id="graph-connections" class="hide"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============== VIEW: 创作 ============== -->
+<div class="view" id="view-write">
+  <div class="card">
+    <div class="card-title">✍️ 文章创作</div>
+    <div class="input-row">
+      <input type="text" id="write-input" placeholder="输入热点话题，如：AI绘画冲击艺术家" style="flex:1;">
+      <button class="btn" onclick="loadWriteTemplates()">🚀 开始创作</button>
+    </div>
+    <div class="status" id="write-status">选择话题开始</div>
+  </div>
+
+  <!-- 模板选择 -->
+  <div id="template-area" class="hide">
+    <div class="card">
+      <div class="card-title">选择文章模板 <span style="font-size:11px;color:var(--text2);font-weight:normal;">根据概念自动匹配推荐模板</span></div>
+      <div class="grid-3" id="template-grid"></div>
+    </div>
+  </div>
+
+  <!-- 生成结果 -->
+  <div id="result-area" class="hide">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="card-title" style="margin-bottom:0;" id="result-title">文章</div>
+        <div class="flex">
+          <button class="btn-sm" onclick="copyArticle()">📋 复制</button>
+        </div>
+      </div>
+      <div id="article-content" style="background:var(--bg);border-radius:6px;padding:14px;font-size:13px;line-height:1.8;white-space:pre-wrap;max-height:500px;overflow-y:auto;margin-top:10px;"></div>
+    </div>
+
+    <!-- 平台版本 -->
+    <div class="card">
+      <div class="card-title">📱 多平台版本</div>
+      <div class="plat-tabs" id="plat-tabs"></div>
+      <div id="plat-content" style="background:var(--bg);border-radius:6px;padding:14px;font-size:13px;line-height:1.7;white-space:pre-wrap;display:none;max-height:400px;overflow-y:auto;"></div>
+    </div>
+
+    <!-- 概念 -->
+    <div class="card">
+      <div class="card-title">用到的万维钢概念</div>
+      <div id="used-concepts" class="flex flex-wrap gap-4"></div>
+    </div>
+
+    <!-- 文章关联 -->
+    <div id="article-connections" class="hide"></div>
+  </div>
+</div>
+
+
+
+</div><!-- /.main -->
+
+<script>
+// ===== Init =====
+(async function init() {
+  await loadStats();
+  loadGraph();
+  renderHotList();
+  // P2: article search listener
+  document.getElementById('article-search-input').addEventListener('input', function() {
+    searchInArticle(this.value);
+  });
+  // P2: selection floater click handler
+  document.getElementById('selection-floater').addEventListener('click', function() {
+    var sel = window.getSelection().toString().trim();
+    if (sel && sel.length > 1) {
+      addSelectionAsConcept(sel);
+    }
+  });
+})();
+
+// ===== Navigation =====
+document.querySelectorAll('.nav-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var view = this.getAttribute('data-view');
+    document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
+    document.querySelectorAll('.view').forEach(function(v) { v.classList.remove('active'); });
+    this.classList.add('active');
+    document.getElementById('view-' + view).classList.add('active');
+    if (view === 'graph') setTimeout(loadGraph, 100);
+  });
+});
+
+// ===== Stats =====
+async function loadStats() {
+  try {
+    var r = await fetch('/api/graph/stats');
+    var d = await r.json();
+    document.getElementById('st-articles').textContent = d.articles || 0;
+    document.getElementById('st-concepts').textContent = d.concepts || 0;
+    document.getElementById('st-edges').textContent = d.edges || 0;
+    var hr = await fetch('/api/hot/stats');
+    var hd = await hr.json();
+    document.getElementById('st-hot').textContent = hd.total || 0;
+  } catch(e) {}
+}
+
+// ==================== VIEW: HOT ====================
+async function hotFetch() {
+  var btn = document.getElementById('btn-fetch');
+  var status = document.getElementById('hot-status');
+  btn.disabled = true;
+  status.innerHTML = '<span class="spinner"></span> 抓取中...';
+  try {
+    var r = await fetch('/api/hot/fetch', {method:'POST'});
+    var d = await r.json();
+    if (d.saved > 0) document.getElementById('btn-analyze').disabled = false;
+    status.innerHTML = '✅ 抓取 ' + d.total_fetched + ' 条，新增 ' + d.saved + ' 条';
+    btn.disabled = false;
+    renderHotList();
+    loadStats();
+  } catch(e) {
+    status.innerHTML = '❌ ' + e.message;
+    btn.disabled = false;
+  }
+}
+
+async function hotAnalyze() {
+  var btn = document.getElementById('btn-analyze');
+  var status = document.getElementById('hot-status');
+  btn.disabled = true;
+  status.innerHTML = '<span class="spinner"></span> AI分析中（约30-90秒）...';
+  try {
+    var r = await fetch('/api/hot/analyze', {method:'POST'});
+    var d = await r.json();
+    status.innerHTML = '✅ 分析完成: ' + d.analyzed + ' 条热点已生成选题';
+    btn.disabled = false;
+    renderHotList();
+    loadStats();
+  } catch(e) {
+    status.innerHTML = '❌ ' + e.message;
+    btn.disabled = false;
+  }
+}
+
+async function hotPipeline() {
+  var status = document.getElementById('hot-status');
+  status.innerHTML = '<span class="spinner"></span> 全管线运行...';
+  try {
+    await hotFetch();
+    await hotAnalyze();
+  } catch(e) { status.innerHTML = '❌ ' + e.message; }
+}
+
+async function renderHotList() {
+  var container = document.getElementById('hot-list');
+  try {
+    var r = await fetch('/api/hot/topics?limit=30');
+    var d = await r.json();
+    if (!d.data || d.data.length === 0) {
+      container.innerHTML = '<div class="card" style="text-align:center;color:var(--text2);padding:30px;">暂无热点，点击「抓取热点」获取</div>';
+      return;
+    }
+    var html = '';
+    for (var i = 0; i < d.data.length; i++) {
+      var h = d.data[i];
+      var analyzed = h.is_analyzed ? '已分析' : '待分析';
+      var analyzedClass = h.is_analyzed ? 'badge-success' : 'badge-warn';
+      // 选题角度
+      var anglesHtml = '';
+      if (h.topics_json && h.topics_json.length) {
+        anglesHtml = '<div style="margin-top:6px;">';
+        for (var j = 0; j < h.topics_json.length; j++) {
+          var a = h.topics_json[j];
+          anglesHtml += '<div class="conn-item" data-angle=\'' + j + '\'>';
+          anglesHtml += '  <span style="font-size:11px;">✦ ' + (a.angle || '').substring(0, 45) + '</span>';
+          if (a.concept) anglesHtml += '  <span class="badge">' + a.concept + '</span>';
+          anglesHtml += '</div>';
+        }
+        anglesHtml += '</div>';
+        anglesHtml += '<button class="btn-sm mt-8" data-gen-title="' + i + '">✍️ 生成文章</button>';
+      }
+      html += '<div class="card" style="padding:14px;">';
+      html += '  <div class="flex" style="margin-bottom:4px;">';
+      html += '    <span class="badge ' + analyzedClass + '">' + analyzed + '</span>';
+      html += '    <span style="font-size:11px;color:var(--text2);">' + escHtml(h.source_name || '') + '</span>';
+      html += '    <span style="font-size:11px;color:var(--warn);">' + (h.hot_score || '') + '</span>';
+      html += '  </div>';
+      html += '  <div style="font-size:13px;font-weight:500;margin-bottom:4px;">' + escHtml(h.title) + '</div>';
+      html += anglesHtml;
+      // P0: concept mapping area
+      html += '<div id="concepts-' + i + '" class="t-concepts" style="margin-top:6px;"></div>';
+      // P0: graph view button
+      html += '<div class="t-actions" style="margin-top:8px;">';
+      html += '  <button class="btn-sm graph-view-btn" data-hot-idx="' + i + '">🕸️ 在图谱查看</button>';
+      html += '</div>';
+      html += '</div>';
+    }
+    container.innerHTML = html;
+    // P0: load concepts for analyzed hot topics
+    for (var _hi = 0; _hi < d.data.length; _hi++) {
+      if (d.data[_hi].is_analyzed) {
+        loadConceptsForHot(_hi, d.data[_hi].id, d.data[_hi].topics_json);
+      }
+    }
+    // P0: graph view button handler
+    container.querySelectorAll('.graph-view-btn').forEach(function(el) {
+      el.addEventListener('click', function() {
+        var idx = parseInt(this.getAttribute('data-hot-idx'));
+        var h = d.data[idx];
+        var conceptNames = [];
+        if (h.topics_json) {
+          h.topics_json.forEach(function(t) { if (t.concept) conceptNames.push(t.concept); });
+        }
+        if (conceptNames.length) {
+          switchView('graph');
+          loadGraphWithHighlight(conceptNames);
+        }
+      });
+    });
+    // 事件委托：选题→文章按钮
+    container.querySelectorAll('[data-gen-title]').forEach(function(el) {
+      el.addEventListener('click', function() {
+        var idx = parseInt(this.getAttribute('data-gen-title'));
+        var title = d.data[idx] ? d.data[idx].title : '';
+        if (title) {
+          switchView('write');
+          document.getElementById('write-input').value = title;
+          loadWriteTemplates();
+        }
+      });
+    });
+  } catch(e) {
+    container.innerHTML = '<div class="card" style="color:var(--warn);">加载失败: ' + e.message + '</div>';
+  }
+}
+
+// P0: 加载热点关联概念标签
+async function loadConceptsForHot(idx, hotId, topicsJson) {
+  var container = document.getElementById('concepts-' + idx);
+  if (!container) return;
+  container.innerHTML = '<span class="concept-map-loading">...</span>';
+  try {
+    var r = await fetch('/api/hot/' + hotId + '/concepts');
+    var d = await r.json();
+    if (d.data && d.data.length) {
+      container.innerHTML = d.data.map(function(c) {
+        return '<span class="concept-map-tag" data-name="' + escHtml(c) + '">' + escHtml(c) + '</span>';
+      }).join('');
+      container.querySelectorAll('.concept-map-tag').forEach(function(tag) {
+        tag.addEventListener('click', function() {
+          switchView('graph');
+          loadGraphWithHighlight([this.getAttribute('data-name')]);
+        });
+      });
+    } else {
+      container.innerHTML = '';
+    }
+  } catch(e) {
+    container.innerHTML = '';
+  }
+}
+
+function writeFromTitle(title) {
+  switchView('write');
+  document.getElementById('write-input').value = title;
+  loadWriteTemplates();
+}
+
+// ==================== VIEW: WRITE ====================
+
+async function loadWriteTemplates() {
+  var topic = document.getElementById('write-input').value.trim();
+  var statusEl = document.getElementById('write-status');
+  var templateArea = document.getElementById('template-area');
+  var resultArea = document.getElementById('result-area');
+
+  // 清空之前的结果
+  resultArea.classList.add('hide');
+  document.getElementById('article-content').textContent = '';
+
+  if (!topic) {
+    statusEl.innerHTML = '请先输入热点话题';
+    templateArea.classList.add('hide');
+    return;
+  }
+
+  statusEl.innerHTML = '<span class="spinner"></span> 加载模板...';
+
+  // 获取模板列表
+  var templatesResp = await fetch('/api/generate/templates');
+  var templatesData = await templatesResp.json();
+  var templates = templatesData.templates || [];
+
+  // 获取平台列表
+  var platformsResp = await fetch('/api/generate/platforms');
+  var platformsData = await platformsResp.json();
+  var platforms = platformsData.platforms || [];
+
+  // 渲染模板网格
+  var gridHtml = '';
+  for (var i = 0; i < templates.length; i++) {
+    var t = templates[i];
+    gridHtml += '<div class="topic-card" style="cursor:pointer;" onclick="selectTemplate(\'' + escHtmlAttr(t.id) + '\', \'' + escHtmlAttr(t.name) + '\')">';
+    gridHtml += '  <div style="font-size:18px;margin-bottom:4px;">' + (t.emoji || '') + '</div>';
+    gridHtml += '  <div class="t-title">' + escHtml(t.name) + '</div>';
+    gridHtml += '  <div class="t-reason" style="margin-bottom:4px;">' + escHtml(t.description) + '</div>';
+    gridHtml += '  <div style="font-size:10px;color:var(--text2);">字数: ' + escHtml(t.word_count) + '</div>';
+    gridHtml += '  <div style="font-size:10px;color:var(--accent2);margin-top:4px;">适配: ' + escHtml((t.platforms || []).join(', ')) + '</div>';
+    gridHtml += '  <div class="t-actions" style="margin-top:8px;">';
+    gridHtml += '    <button class="btn btn-sm" style="background:var(--accent);" onclick="event.stopPropagation();generateArticle(\'' + escHtmlAttr(t.id) + '\', \'' + escHtmlAttr(t.name) + '\')">⚡ 生成</button>';
+    gridHtml += '  </div>';
+    gridHtml += '</div>';
+  }
+
+  // 平台选择器
+  var platformCheckboxes = '<div style="margin-bottom:8px;font-size:12px;color:var(--text2);">目标平台：';
+  for (var p = 0; p < platforms.length; p++) {
+    var pl = platforms[p];
+    platformCheckboxes += '<label style="margin-right:10px;cursor:pointer;">';
+    platformCheckboxes += '<input type="checkbox" class="plat-checkbox" value="' + escHtmlAttr(pl.name) + '" style="margin-right:3px;" checked>';
+    platformCheckboxes += escHtml(pl.name) + '</label>';
+  }
+  platformCheckboxes += '</div>';
+
+  document.getElementById('template-grid').innerHTML = gridHtml;
+  document.getElementById('template-grid').insertAdjacentHTML('beforebegin', platformCheckboxes);
+  templateArea.classList.remove('hide');
+  statusEl.innerHTML = '选择模板开始生成（当前话题：' + escHtml(topic.substring(0, 30)) + '）';
+}
+
+async function generateArticle(templateId, templateName) {
+  var topic = document.getElementById('write-input').value.trim();
+  var statusEl = document.getElementById('write-status');
+  var resultArea = document.getElementById('result-area');
+
+  if (!topic) { statusEl.innerHTML = '请先输入热点话题'; return; }
+
+  // 收集选中的平台
+  var checkedPlatforms = [];
+  document.querySelectorAll('.plat-checkbox:checked').forEach(function(cb) {
+    checkedPlatforms.push(cb.value);
+  });
+
+  statusEl.innerHTML = '<span class="spinner"></span> 正在生成文章（约30-90秒）...';
+  resultArea.classList.add('hide');
+
+  try {
+    var r = await fetch('/api/generate/article', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        hot_topic: topic,
+        template_id: templateId,
+        target_platforms: checkedPlatforms,
+      }),
+    });
+    var d = await r.json();
+
+    if (d.content) {
+      // 显示文章内容
+      document.getElementById('result-title').textContent = (templateName || '文章') + ' — ' + topic;
+      document.getElementById('article-content').textContent = d.content;
+      resultArea.classList.remove('hide');
+
+      // 显示用到的概念
+      var conceptsDiv = document.getElementById('used-concepts');
+      if (d.concepts_used && d.concepts_used.length) {
+        conceptsDiv.innerHTML = d.concepts_used.map(function(c) {
+          return '<span class="tag" style="font-size:11px;padding:3px 8px;">' + escHtml(c) + '</span>';
+        }).join('');
+      } else {
+        conceptsDiv.innerHTML = '<span style="font-size:11px;color:var(--text2);">未提取到概念</span>';
+      }
+
+      // 显示平台版本
+      if (d.platform_versions && Object.keys(d.platform_versions).length > 0) {
+        var platTabs = document.getElementById('plat-tabs');
+        var platContent = document.getElementById('plat-content');
+        var platforms = Object.keys(d.platform_versions);
+        platTabs.innerHTML = '';
+        for (var i = 0; i < platforms.length; i++) {
+          var p = platforms[i];
+          platTabs.innerHTML += '<button class="plat-tab' + (i === 0 ? ' active' : '') + '" onclick="showPlatformVersion(\'' + escHtmlAttr(p) + '\')">' + escHtml(p) + '</button>';
+        }
+        // 存储平台版本数据
+        window._platformVersions = d.platform_versions;
+        platContent.style.display = 'block';
+        platContent.textContent = d.platform_versions[platforms[0]] || '';
+      } else {
+        document.getElementById('plat-content').style.display = 'none';
+      }
+
+      statusEl.innerHTML = '✅ 文章已生成 | 文章ID: ' + (d.article_id || '-') + ' | ' + (d.note || '');
+    } else {
+      statusEl.innerHTML = '⚠️ 生成失败，请确认已配置 DEEPSEEK_API_KEY';
+      resultArea.classList.remove('hide');
+      document.getElementById('article-content').textContent = d.content || '';
+    }
+  } catch(e) {
+    statusEl.innerHTML = '❌ 生成失败: ' + e.message;
+  }
+}
+
+function showPlatformVersion(platform) {
+  var data = window._platformVersions || {};
+  var content = data[platform] || '';
+  document.getElementById('plat-content').textContent = content;
+
+  // 更新 tab 激活状态
+  document.querySelectorAll('#plat-tabs .plat-tab').forEach(function(tab) {
+    tab.classList.remove('active');
+    if (tab.textContent === platform) tab.classList.add('active');
+  });
+}
+
+function selectTemplate(templateId, templateName) {
+  // 模板卡片点击事件 — 高亮选中
+  console.log('选中模板:', templateId, templateName);
+}
+
+function escHtmlAttr(str) {
+  if (!str) return '';
+  return str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// ==================== VIEW: GRAPH ====================
+var graphSim = null;
+
+// P0: highlight support
+var _highlightNodeIds = [];
+
+function loadGraphWithHighlight(conceptNames) {
+  var status = document.getElementById('graph-status');
+  status.innerHTML = '<span class="spinner"></span> 加载并高亮...';
+  fetch('/api/graph/').then(function(r) { return r.json(); }).then(function(data) {
+    _highlightNodeIds = [];
+    data.nodes.forEach(function(n) {
+      if (conceptNames.indexOf(n.name) >= 0) {
+        _highlightNodeIds.push(n.id);
+      }
+    });
+    renderGraph(data);
+    status.innerHTML = '节点: ' + data.nodes.length + ' | 连线: ' + data.edges.length + ' | 高亮: ' + _highlightNodeIds.length;
+  }).catch(function(e) {
+    status.innerHTML = '❌ ' + e.message;
+  });
+}
+
+function loadGraph() {
+  var status = document.getElementById('graph-status');
+  status.innerHTML = '<span class="spinner"></span> 加载...';
+  fetch('/api/graph/').then(function(r) { return r.json(); }).then(function(data) {
+    renderGraph(data);
+    status.innerHTML = '节点: ' + data.nodes.length + ' | 连线: ' + data.edges.length;
+  }).catch(function(e) {
+    status.innerHTML = '❌ ' + e.message;
+  });
+}
+
+function renderGraph(data) {
+  var container = document.getElementById('graph-container');
+  var tooltip = document.getElementById('graph-tooltip');
+  container.querySelectorAll('svg').forEach(function(el) { el.remove(); });
+  var w = container.clientWidth || 700;
+  var h = container.clientHeight || 520;
+
+  var svg = d3.select(container).append('svg').attr('width', w).attr('height', h);
+  var g = svg.append('g');
+  var colorScale = d3.scaleOrdinal(d3.schemeSet2);
+
+  var sim = d3.forceSimulation(data.nodes)
+    .force('link', d3.forceLink(data.edges).id(function(d) { return d.id; }).distance(90))
+    .force('charge', d3.forceManyBody().strength(-180))
+    .force('center', d3.forceCenter(w / 2, h / 2));
+
+  svg.call(d3.zoom().scaleExtent([0.2, 4]).on('zoom', function(event) {
+    g.attr('transform', event.transform);
+  }));
+
+  g.append('g').selectAll('line').data(data.edges).join('line')
+    .attr('stroke', '#30363d').attr('stroke-width', function(d) { return Math.max(1, Math.min(d.weight||1,4)); })
+    .attr('stroke-opacity', 0.35);
+
+  var node = g.append('g').selectAll('g').data(data.nodes).join('g').style('cursor', 'pointer');
+
+  node.append('circle')
+    .attr('r', function(d) {
+      if (_highlightNodeIds.indexOf(d.id) >= 0) {
+        return Math.max(5, Math.sqrt(d.article_count || 1) * 4) * 1.5;
+      }
+      return Math.max(5, Math.sqrt(d.article_count || 1) * 4);
+    })
+    .attr('fill', function(d) { return colorScale(d.category || 'auto'); })
+    .attr('stroke', function(d) { return _highlightNodeIds.indexOf(d.id) >= 0 ? '#ffd700' : '#1c2333'; })
+    .attr('stroke-width', function(d) { return _highlightNodeIds.indexOf(d.id) >= 0 ? 4 : 2; })
+    .attr('opacity', function(d) {
+      if (_highlightNodeIds.length > 0 && _highlightNodeIds.indexOf(d.id) < 0) return 0.2;
+      return 0.85;
+    })
+    .attr('class', function(d) { return _highlightNodeIds.indexOf(d.id) >= 0 ? 'graph-highlight' : ''; });
+
+  node.append('text')
+    .text(function(d) { return d.name; })
+    .attr('font-size', function(d) { return Math.max(9, Math.min(13, (d.article_count||1)*0.7+8)); })
+    .attr('dx', function(d) { return Math.sqrt(d.article_count||1)*4+3; }).attr('dy', 3)
+    .attr('fill', '#8b949e').style('pointer-events', 'none');
+
+  node.on('mouseenter', function(event, d) {
+    tooltip.style.display = 'block';
+    tooltip.innerHTML = '<strong>' + d.name + '</strong><br>' + (d.category||'auto') + ' | ' + (d.article_count||0) + ' 篇';
+    tooltip.style.left = (event.offsetX + 10) + 'px';
+    tooltip.style.top = (event.offsetY + 10) + 'px';
+  }).on('mousemove', function(event) {
+    tooltip.style.left = (event.offsetX + 10) + 'px';
+    tooltip.style.top = (event.offsetY + 10) + 'px';
+  }).on('mouseleave', function() { tooltip.style.display = 'none'; })
+  .on('click', function(event, d) { showConceptDetail(d.name, d.id, d.category, d.article_count); });
+
+  node.call(d3.drag()
+    .on('start', function(event, d) { if (!event.active) sim.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; })
+    .on('drag', function(event, d) { d.fx = event.x; d.fy = event.y; })
+    .on('end', function(event, d) { if (!event.active) sim.alphaTarget(0); d.fx = null; d.fy = null; })
+  );
+
+  sim.on('tick', function() {
+    g.selectAll('line').attr('x1', function(d) { return d.source.x; }).attr('y1', function(d) { return d.source.y; })
+      .attr('x2', function(d) { return d.target.x; }).attr('y2', function(d) { return d.target.y; });
+    node.attr('transform', function(d) { return 'translate(' + d.x + ',' + d.y + ')'; });
+  });
+  graphSim = sim;
+}
+
+function resetGraph() { if (graphSim) graphSim.alpha(1).restart(); }
+
+async function showConceptDetail(name, id, category, count) {
+  var detailDiv = document.getElementById('concept-detail');
+  var articlesDiv = document.getElementById('concept-articles');
+  var leftPanel = document.getElementById('graph-left');
+  var avContent = document.getElementById('av-content');
+  var avMeta = document.getElementById('av-meta');
+  var avTitle = document.getElementById('av-title');
+
+  detailDiv.innerHTML = '<strong style="font-size:14px;color:var(--accent);">' + escHtml(name) + '</strong>' +
+    ' <span style="color:var(--text2);font-size:11px;">' + (category||'auto') + ' | ' + (count||0) + ' 篇</span>' +
+    // P1: concept action buttons
+    '  <div class="concept-actions" style="margin-top:6px;">' +
+    '  <button class="concept-action-btn concept-edit-btn" data-cn="' + escHtml(name) + '" data-ci="' + (id||'null') + '">\u270f\ufe0f \u7f16\u8f91</button>' +
+    '  <button class="concept-action-btn concept-del-btn" data-ci="' + (id||'null') + '">\u{1f5d1}\ufe0f \u5220\u9664</button>' +
+    '  <button class="concept-action-btn concept-rel-btn" data-cn="' + escHtml(name) + '" data-ci="' + (id||'null') + '">\u{1f517} \u6dfb\u52a0\u5173\u8054</button>' +
+    '  <button class="concept-action-btn concept-mrg-btn" data-ci="' + (id||'null') + '">\u{1f9ec} \u5408\u5e76\u5230</button>' +
+    '</div>' +
+    '</div>';
+  // P1: show related concepts
+  var relatedDiv = document.getElementById('concept-related');
+  if (id) {
+    fetch('/api/graph/concept/' + id + '/related').then(function(r) { return r.json(); }).then(function(rd) {
+      if (rd.related && rd.related.length) {
+        relatedDiv.innerHTML = '<div style="font-size:11px;font-weight:600;color:var(--text2);margin-bottom:4px;">🔗 关联概念</div>' +
+          rd.related.map(function(r2) {
+            return '<span class="concept-related-item" data-name="' + escHtml(r2.name) + '">' + escHtml(r2.name) + '</span>';
+          }).join('');
+        relatedDiv.querySelectorAll('.concept-related-item').forEach(function(el) {
+          el.addEventListener('click', function() {
+            switchView('graph');
+            loadGraphWithHighlight([this.getAttribute('data-name')]);
+          });
+        });
+        relatedDiv.style.display = 'block';
+      } else {
+        relatedDiv.style.display = 'none';
+      }
+    }).catch(function() { relatedDiv.style.display = 'none'; });
+  }
+
+  articlesDiv.innerHTML = '<span class="spinner"></span> 加载文章...';
+
+  try {
+    var r = await fetch('/api/graph/concept/articles?name=' + encodeURIComponent(name));
+    var d = await r.json();
+    if (d.articles && d.articles.length) {
+      var html = '<div class="article-list" style="margin-top:6px;">';
+      for (var i = 0; i < d.articles.length; i++) {
+        var a = d.articles[i];
+        html += '<div class="article-item" style="padding:6px 8px;" data-aid="' + escHtml(a.id) + '">';
+        html += '  <div><div class="title">' + escHtml(a.title) + '</div><div class="meta">' + escHtml(a.source||'') + '</div></div>';
+        html += '</div>';
+      }
+      html += '</div>';
+      articlesDiv.innerHTML = html;
+
+      // 点击文章列表项 → 在左侧面板显示全文
+      articlesDiv.querySelectorAll('[data-aid]').forEach(function(el) {
+        el.addEventListener('click', function() {
+          var aid = this.getAttribute('data-aid');
+          loadArticleContent(aid);
+        });
+      });
+
+      // 自动在左侧面板显示第一篇文章
+      loadArticleContent(d.articles[0].id);
+    } else {
+      articlesDiv.innerHTML = '<div style="color:var(--text2);font-size:11px;">暂无关联文章</div>';
+      leftPanel.style.display = 'none';
+    }
+    // 关联面板
+    showConnections('concept', id, '#graph-connections');
+  } catch(e) {
+    articlesDiv.innerHTML = '<div style="color:var(--warn);">加载失败</div>';
+  }
+}
+
+// ===== 左侧文章面板：加载并展示文章全文 =====
+async function loadArticleContent(aid) {
+  var leftPanel = document.getElementById('graph-left');
+  var avContent = document.getElementById('av-content');
+  var avMeta = document.getElementById('av-meta');
+  var avTitle = document.getElementById('av-title');
+
+  avContent.innerHTML = '<span class="spinner"></span> 加载文章...';
+  avContent.setAttribute('data-current-aid', aid);
+  leftPanel.style.display = 'block';
+  // 清空搜索状态
+  document.getElementById('article-search-input').value = '';
+  document.getElementById('article-search-count').textContent = '';
+
+  try {
+    var r = await fetch('/api/articles/' + encodeURIComponent(aid));
+    var d = await r.json();
+    if (d.data) {
+      avTitle.textContent = '📄 ' + (d.data.title || '无标题');
+      var tags = (d.data.tags || []).join(', ');
+      avMeta.innerHTML = '来源: ' + escHtml(d.data.source || '未知') + ' | 字数: ' + (d.data.char_count || 0) + (tags ? ' | 标签: ' + tags : '');
+      avContent.textContent = d.data.content || '（无内容）';
+    } else {
+      avContent.textContent = '文章加载失败';
+    }
+  } catch(e) {
+    avContent.textContent = '加载失败: ' + e.message;
+  }
+}
+
+// P2: 选集选词 - 鼠标松开时显示浮动按钮
+document.addEventListener('mouseup', function(e) {
+  var content = document.getElementById('av-content');
+  if (!content || !content.parentElement) return;
+  if (!content.contains(e.target)) {
+    document.getElementById('selection-floater').style.display = 'none';
+    return;
+  }
+  var sel = window.getSelection();
+  var selected = sel.toString().trim();
+  var floater = document.getElementById('selection-floater');
+  if (selected && selected.length > 1 && selected.length < 50) {
+    floater.style.display = 'block';
+    floater.style.left = (e.clientX + 10) + 'px';
+    floater.style.top = (e.clientY - 30) + 'px';
+  } else {
+    floater.style.display = 'none';
+  }
+});
+
+// P2: 添加选中内容为概念
+async function addSelectionAsConcept(selected) {
+  document.getElementById('selection-floater').style.display = 'none';
+  try {
+    var r = await fetch('/api/graph/extract-concepts', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({text: selected}),
+    });
+    var d = await r.json();
+    if (d.known_concepts && d.known_concepts.length) {
+      var names = d.known_concepts.map(function(c) { return c.name; });
+      if (confirm('检测到已有概念: ' + names.join(', ') + '\n是否在图谱中查看？')) {
+        switchView('graph');
+        loadGraphWithHighlight(names);
+      }
+    } else if (d.keyword_concepts && d.keyword_concepts.length) {
+      var top = d.keyword_concepts[0];
+      if (confirm('是否将「' + top.name + '」添加为新概念？')) {
+        var r2 = await fetch('/api/graph/concept', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({name: top.name}),
+        });
+        var d2 = await r2.json();
+        if (d2.success) {
+          loadGraph();
+          loadStats();
+          alert('概念「' + top.name + '」已添加');
+        } else {
+          alert('添加失败: ' + (d2.error || '未知错误'));
+        }
+      }
+    } else {
+      var snippet = selected.substring(0, 20);
+      if (confirm('是否将「' + snippet + '」添加为新概念？')) {
+        var r2 = await fetch('/api/graph/concept', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({name: selected.substring(0, 50)}),
+        });
+        var d2 = await r2.json();
+        if (d2.success) {
+          loadGraph();
+          loadStats();
+          alert('概念已添加');
+        } else {
+          alert('添加失败: ' + (d2.error || '未知错误'));
+        }
+      }
+    }
+  } catch(e) {
+    alert('处理失败: ' + e.message);
+  }
+}
+
+
+
+// Missing function definitions restored
+
+async function importPdf(file) {
+  if (!file) return;
+  var status = document.getElementById('graph-status');
+  status.innerHTML = '<span class="spinner"></span> 解析PDF中...';
+
+  var formData = new FormData();
+  formData.append('file', file);
+
+  try {
+    var r = await fetch('/api/graph/import-pdf', {
+      method: 'POST',
+      body: formData,
+    });
+    var d = await r.json();
+    if (d.success) {
+      status.innerHTML = '✅ PDF导入成功: ' + escHtml(d.title || file.name) +
+        ' | ' + (d.char_count || 0) + '字 | ' + (d.concepts || []).length + '个概念';
+      // 刷新图谱和统计
+      loadGraph();
+      loadStats();
+    } else {
+      status.innerHTML = '❌ ' + (d.error || '导入失败');
+    }
+  } catch(e) {
+    status.innerHTML = '❌ 导入失败: ' + e.message;
+  }
+
+  // 重置文件输入以便重复选择同一文件
+  document.getElementById('pdf-file-input').value = '';
+}
+
+function toggleImport() {
+  var area = document.getElementById('import-area');
+  if (area.style.display === 'none' || area.style.display === '') {
+    area.style.display = 'block';
+    area.scrollIntoView({behavior:'smooth', block:'start'});
+  } else {
+    area.style.display = 'none';
+  }
+}
+
+function closeArticleView() {
+  document.getElementById('graph-left').style.display = 'none';
+}
+
+function copyArticle() {
+  var content = document.getElementById('article-content').textContent;
+  navigator.clipboard.writeText(content).then(function() { alert('已复制'); });
+}
+
+function searchConcept() {
+  var q = document.getElementById('concept-search').value.trim();
+  if (!q) return;
+  fetch('/api/graph/concept/search?q=' + encodeURIComponent(q))
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      var container = document.getElementById('concept-search-results');
+      if (!container) {
+        var detailDiv = document.getElementById('concept-detail');
+        detailDiv.innerHTML = detailDiv.innerHTML + '<div id="concept-search-results" style="margin-top:8px;"></div>';
+        container = document.getElementById('concept-search-results');
+      }
+      if (d.data && d.data.length) {
+        container.innerHTML = '<div style="font-size:11px;color:var(--accent2);margin-bottom:4px;">搜索结果:</div>' +
+          d.data.map(function(c) { return '<div class="concept-search-item" style="padding:3px 6px;cursor:pointer;font-size:11px;border-radius:3px;" data-name="' + c.name + '" data-id="' + c.id + '">' + c.name + ' <span style="color:var(--text2);font-size:10px;">' + (c.category||'') + '</span></div>'; }).join('');
+        container.querySelectorAll('.concept-search-item').forEach(function(el) {
+          el.addEventListener('click', function() {
+            showConceptDetail(this.getAttribute('data-name'), this.getAttribute('data-id'), '', 0);
+          });
+        });
+      } else {
+        container.innerHTML = '<div style="font-size:11px;color:var(--text2);">未找到匹配的概念</div>';
+      }
+    });
+}
+
+async function runExtraction() {
+  var text = document.getElementById('import-text').value.trim();
+  if (!text) { document.getElementById('import-status').innerHTML = '请输入文本内容'; return; }
+  var status = document.getElementById('import-status');
+  status.innerHTML = '<span class="spinner"></span> 提取中...';
+  try {
+    var r = await fetch('/api/graph/extract-concepts', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({text: text}),
+    });
+    var d = await r.json();
+    if (d.error) { status.innerHTML = d.error; return; }
+    window._extractedConcepts = [];
+    var knownDiv = document.getElementById('extract-known');
+    var kwDiv = document.getElementById('extract-keywords');
+    knownDiv.innerHTML = ''; kwDiv.innerHTML = '';
+    if (d.total === 0) {
+      knownDiv.innerHTML = '<div style="font-size:11px;color:var(--text2);">未提取到概念</div>';
+    } else {
+      document.getElementById('extract-count').textContent = '（共 ' + d.total + ' 个）';
+      if (d.known_concepts && d.known_concepts.length) {
+        knownDiv.innerHTML = '<div style="font-size:11px;color:var(--accent);margin-bottom:4px;">万维钢核心概念</div><div>' +
+          d.known_concepts.map(function(c) { 
+            window._extractedConcepts.push(c.name);
+            return '<span class="concept-chip selected" data-n="' + c.name + '">' + c.name + ' <span style="font-size:9px;">' + c.category + '</span></span>'; 
+          }).join('') + '</div>';
+      }
+      if (d.keyword_concepts && d.keyword_concepts.length) {
+        kwDiv.innerHTML = '<div style="font-size:11px;color:var(--accent2);margin-bottom:4px;">关键词</div><div>' +
+          d.keyword_concepts.map(function(c) { 
+            return '<span class="concept-chip" data-n="' + c.name + '">' + c.name + ' <span style="font-size:9px;">' + c.weight + '</span></span>'; 
+          }).join('') + '</div>';
+        // Click to toggle selection
+        setTimeout(function() {
+          kwDiv.querySelectorAll('.concept-chip').forEach(function(el) {
+            el.onclick = function() {
+              this.classList.toggle('selected');
+              var n = this.getAttribute('data-n');
+              var idx = (window._extractedConcepts || []).indexOf(n);
+              if (idx >= 0) window._extractedConcepts.splice(idx, 1);
+              else window._extractedConcepts.push(n);
+            };
+          });
+        }, 50);
+      }
+    }
+    document.getElementById('extract-result').style.display = 'block';
+    status.innerHTML = '提取完成，已选中 ' + (window._extractedConcepts||[]).length + ' 个';
+  } catch(e) { document.getElementById('import-status').innerHTML = '失败: ' + e.message; }
+}
+
+async function importExtractedArticle() {
+  var text = document.getElementById('import-text').value.trim();
+  var title = document.getElementById('import-title').value.trim();
+  if (!text) { document.getElementById('import-status').innerHTML = '请粘贴内容'; return; }
+  var status = document.getElementById('import-status');
+  status.innerHTML = '<span class="spinner"></span> 保存中...';
+  try {
+    var r = await fetch('/api/graph/import-article', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        title: title || '',
+        content: text,
+        source: '导入提取',
+        concepts: window._extractedConcepts || [],
+      }),
+    });
+    var d = await r.json();
+    if (d.success) {
+      status.innerHTML = '已保存，即将刷新...';
+      setTimeout(function() { loadGraph(); loadStats(); }, 1000);
+      document.getElementById('extract-result').style.display = 'none';
+      window._extractedConcepts = [];
+    } else {
+      status.innerHTML = '保存失败';
+    }
+  } catch(e) { status.innerHTML = '失败: ' + e.message; }
+}
+// P1: concept management
+function editConcept(name, id) {
+  var newName = prompt('修改概念名称:', name);
+  if (!newName || newName === name) return;
+  var newCat = prompt('修改分类:', '');
+  fetch('/api/graph/concept/' + id, {
+    method: 'PUT',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({name: newName, category: newCat || ''}),
+  }).then(function() { loadGraph(); loadStats(); });
+}
+
+function deleteConcept(id) {
+  if (!confirm('确定删除此概念？关联的文章将保留，但关联关系将删除。')) return;
+  fetch('/api/graph/concept/' + id, {method: 'DELETE'})
+    .then(function() { loadGraph(); loadStats(); });
+}
+
+function addRelation(name, id) {
+  var targetName = prompt('输入要关联的概念名称:');
+  if (!targetName) return;
+  fetch('/api/graph/relations', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({source_id: parseInt(id), target_name: targetName, relation_type: 'related'}),
+  }).then(function(r) { return r.json(); }).then(function(d) {
+    if (d.success) { alert('关联已添加'); loadGraph(); }
+    else { alert('添加失败: ' + (d.error || '未知错误')); }
+  });
+}
+
+function mergeConcept(id) {
+  var targetId = prompt('输入目标概念ID（要合并到哪个概念）:');
+  if (!targetId) return;
+  fetch('/api/graph/merge-concepts', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({source_id: parseInt(id), target_id: parseInt(targetId)}),
+  }).then(function(r) { return r.json(); }).then(function(d) {
+    if (d.success) { alert('合并成功'); loadGraph(); loadStats(); }
+    else { alert('合并失败: ' + (d.error || '未知错误')); }
+  });
+}
+
+// ===== Utilities =====
+function switchView(name) {
+  document.querySelectorAll('.nav-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.querySelectorAll('.view').forEach(function(v) { v.classList.remove('active'); });
+  document.querySelector('.nav-btn[data-view="' + name + '"]').classList.add('active');
+  document.getElementById('view-' + name).classList.add('active');
+}
+
+function escHtml(str) {
+  if (!str) return '';
+  var d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+// ===== Poll: update stats every 60s =====
+setInterval(loadStats, 60000);
+</script>
+  <!-- P2: selection floater -->
+  <button class="selection-floater" id="selection-floater">➕ 添加为概念</button>
+</body>
+</html>

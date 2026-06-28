@@ -1,0 +1,192 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]: ✦ 万维钢
+    - generic [ref=e4]: 知识共振系统
+    - generic [ref=e5]:
+      - generic [ref=e6]: 📄 81
+      - generic [ref=e7]: 🔗 89
+      - generic [ref=e8]: 📊 500
+      - generic [ref=e9]: 🔥 116
+  - generic [ref=e10]:
+    - button "🔥 热点" [ref=e11] [cursor=pointer]
+    - button "🕸️ 图谱" [active] [ref=e12] [cursor=pointer]
+    - button "✍️ 创作" [ref=e13] [cursor=pointer]
+  - generic [ref=e24]:
+    - generic [ref=e26]:
+      - text: 🕸️ 知识图谱
+      - generic [ref=e27]: 节点=概念 | 边=关联 | 大小=文章数 | 颜色=分类 | 点击查看详情
+      - textbox "搜索概念..." [ref=e28]
+      - button "🔍" [ref=e29] [cursor=pointer]
+      - button "📥 导入提取" [ref=e30] [cursor=pointer]
+      - button "📄 导入PDF" [ref=e31] [cursor=pointer]
+      - button "⟲ 重置" [ref=e32] [cursor=pointer]
+    - generic [ref=e33]:
+      - generic [ref=e34]:
+        - img [ref=e36]:
+          - generic [ref=e539]:
+            - generic [ref=e540] [cursor=pointer]:
+              - generic: 可能
+            - generic [ref=e542] [cursor=pointer]:
+              - generic: 理论
+            - generic [ref=e544] [cursor=pointer]:
+              - generic: 信息
+            - generic [ref=e546] [cursor=pointer]:
+              - generic: 学习
+            - generic [ref=e548] [cursor=pointer]:
+              - generic: 认知
+            - generic [ref=e550] [cursor=pointer]:
+              - generic: 模型
+            - generic [ref=e552] [cursor=pointer]:
+              - generic: AI
+            - generic [ref=e554] [cursor=pointer]:
+              - generic: 孩子
+            - generic [ref=e556] [cursor=pointer]:
+              - generic: 决策
+            - generic [ref=e558] [cursor=pointer]:
+              - generic: 大脑
+            - generic [ref=e560] [cursor=pointer]:
+              - generic: 知识
+            - generic [ref=e562] [cursor=pointer]:
+              - generic: 自我
+            - generic [ref=e564] [cursor=pointer]:
+              - generic: 意识
+            - generic [ref=e566] [cursor=pointer]:
+              - generic: 概率
+            - generic [ref=e568] [cursor=pointer]:
+              - generic: 叙事
+            - generic [ref=e570] [cursor=pointer]:
+              - generic: 预测
+            - generic [ref=e572] [cursor=pointer]:
+              - generic: GPT
+            - generic [ref=e574] [cursor=pointer]:
+              - generic: 调研
+            - generic [ref=e576] [cursor=pointer]:
+              - generic: 心智模型
+            - generic [ref=e578] [cursor=pointer]:
+              - generic: 复利
+            - generic [ref=e580] [cursor=pointer]:
+              - generic: 卡尼曼
+            - generic [ref=e582] [cursor=pointer]:
+              - generic: 图式
+            - generic [ref=e584] [cursor=pointer]:
+              - generic: 参考
+            - generic [ref=e586] [cursor=pointer]:
+              - generic: 步骤
+            - generic [ref=e588] [cursor=pointer]:
+              - generic: 颗粒度
+            - generic [ref=e590] [cursor=pointer]:
+              - generic: 偏差
+            - generic [ref=e592] [cursor=pointer]:
+              - generic: 运气
+            - generic [ref=e594] [cursor=pointer]:
+              - generic: 刻意
+            - generic [ref=e596] [cursor=pointer]:
+              - generic: 练习
+            - generic [ref=e598] [cursor=pointer]:
+              - generic: 天赋
+            - generic [ref=e600] [cursor=pointer]:
+              - generic: 脆弱
+            - generic [ref=e602] [cursor=pointer]:
+              - generic: 参考类
+            - generic [ref=e604] [cursor=pointer]:
+              - generic: 负荷
+            - generic [ref=e606] [cursor=pointer]:
+              - generic: 认知负荷
+            - generic [ref=e608] [cursor=pointer]:
+              - generic: 演化
+            - generic [ref=e610] [cursor=pointer]:
+              - generic: 能动
+            - generic [ref=e612] [cursor=pointer]:
+              - generic: 自由能原理
+            - generic [ref=e614] [cursor=pointer]:
+              - generic: 表征
+            - generic [ref=e616] [cursor=pointer]:
+              - generic: 先验
+            - generic [ref=e618] [cursor=pointer]:
+              - generic: 身份
+            - generic [ref=e620] [cursor=pointer]:
+              - generic: 身份认同
+            - generic [ref=e622] [cursor=pointer]:
+              - generic: 重尾
+            - generic [ref=e624] [cursor=pointer]:
+              - generic: 第一性原理
+            - generic [ref=e626] [cursor=pointer]:
+              - generic: 参照
+            - generic [ref=e628] [cursor=pointer]:
+              - generic: 遍历性
+            - generic [ref=e630] [cursor=pointer]:
+              - generic: 非遍历性
+            - generic [ref=e632] [cursor=pointer]:
+              - generic: 场域
+            - generic [ref=e634] [cursor=pointer]:
+              - generic: 工作记忆
+            - generic [ref=e636] [cursor=pointer]:
+              - generic: 噪声
+            - generic [ref=e638] [cursor=pointer]:
+              - generic: 阿尔法
+            - generic [ref=e640] [cursor=pointer]:
+              - generic: 刻意练习
+            - generic [ref=e642] [cursor=pointer]:
+              - generic: 内核
+            - generic [ref=e644] [cursor=pointer]:
+              - generic: OODA
+            - generic [ref=e646] [cursor=pointer]:
+              - generic: 超级预测
+            - generic [ref=e648] [cursor=pointer]:
+              - generic: 前景理论
+            - generic [ref=e650] [cursor=pointer]:
+              - generic: 状态杠杆
+            - generic [ref=e652] [cursor=pointer]:
+              - generic: 反脆弱
+            - generic [ref=e654] [cursor=pointer]:
+              - generic: 贝叶斯
+            - generic [ref=e656] [cursor=pointer]:
+              - generic: 因果中介
+            - generic [ref=e658] [cursor=pointer]:
+              - generic: 社交资本
+            - generic [ref=e660] [cursor=pointer]:
+              - generic: 凯利公式
+            - generic [ref=e662] [cursor=pointer]:
+              - generic: 权力
+            - generic [ref=e664] [cursor=pointer]:
+              - generic: 约束
+            - generic [ref=e666] [cursor=pointer]:
+              - generic: 量子力学
+            - generic [ref=e668] [cursor=pointer]:
+              - generic: 经济租
+            - generic [ref=e670] [cursor=pointer]:
+              - generic: 信息价值
+            - generic [ref=e672] [cursor=pointer]:
+              - generic: 机器学习
+            - generic [ref=e674] [cursor=pointer]:
+              - generic: 默会知识
+            - generic [ref=e676] [cursor=pointer]:
+              - generic: 期权
+            - generic [ref=e678] [cursor=pointer]:
+              - generic: 禁食
+            - generic [ref=e680] [cursor=pointer]:
+              - generic: 回归均值
+            - generic [ref=e682] [cursor=pointer]:
+              - generic: 选择偏差
+            - generic [ref=e684] [cursor=pointer]:
+              - generic: 芯片
+            - generic [ref=e686] [cursor=pointer]:
+              - generic: 无免费午餐定理
+            - generic [ref=e688] [cursor=pointer]:
+              - generic: 共鸣
+            - generic [ref=e690] [cursor=pointer]:
+              - generic: 认知解耦
+            - generic [ref=e692] [cursor=pointer]:
+              - generic: 进化
+            - generic [ref=e694] [cursor=pointer]:
+              - generic: 概率分布
+            - generic [ref=e696] [cursor=pointer]:
+              - generic: 结构洞
+            - generic [ref=e698] [cursor=pointer]:
+              - generic: 自我决定理论
+            - generic [ref=e700] [cursor=pointer]:
+              - generic: WOOP
+        - generic [ref=e702]: "节点: 81 | 连线: 500"
+      - generic [ref=e704]:
+        - generic [ref=e705]: 🔍 概念详情
+        - generic [ref=e706]: 点击节点查看

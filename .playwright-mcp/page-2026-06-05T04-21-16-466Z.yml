@@ -1,0 +1,19 @@
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]: ✦ 万维钢
+    - generic [ref=e4]: 知识共振系统
+    - generic [ref=e5]:
+      - generic [ref=e6]: 📄 81
+      - generic [ref=e7]: 🔗 89
+      - generic [ref=e8]: 📊 500
+      - generic [ref=e9]: 🔥 116
+  - generic [ref=e10]:
+    - button "🔥 热点" [ref=e11] [cursor=pointer]
+    - button "🕸️ 图谱" [ref=e12] [cursor=pointer]
+    - button "✍️ 创作" [active] [ref=e13] [cursor=pointer]
+  - generic [ref=e349]:
+    - generic [ref=e350]: ✍️ 文章创作
+    - generic [ref=e351]:
+      - textbox "输入热点话题，如：AI绘画冲击艺术家" [ref=e352]
+      - button "🚀 开始创作" [ref=e353] [cursor=pointer]
+    - generic [ref=e354]: 选择话题开始

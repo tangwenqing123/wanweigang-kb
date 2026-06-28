@@ -1,0 +1,233 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]: ✦ 万维钢
+    - generic [ref=e4]: 知识共振系统
+    - generic [ref=e5]:
+      - generic [ref=e6]: 📄 81
+      - generic [ref=e7]: 🔗 89
+      - generic [ref=e8]: 📊 500
+      - generic [ref=e9]: 🔥 116
+  - generic [ref=e10]:
+    - button "🔥 热点" [ref=e11] [cursor=pointer]
+    - button "🕸️ 图谱" [ref=e12] [cursor=pointer]
+    - button "✍️ 创作" [ref=e13] [cursor=pointer]
+  - generic [ref=e15]:
+    - generic [ref=e16]:
+      - generic [ref=e17]: 🔥 热点监控
+      - paragraph [ref=e18]: 从10个编辑精选信息源抓取热点，自动匹配万维钢概念，生成3个选题角度
+      - generic [ref=e19]:
+        - button "📡 抓取热点" [ref=e20] [cursor=pointer]
+        - button "🔬 分析选题" [ref=e21] [cursor=pointer]
+        - button "⚡ 全管线" [ref=e22] [cursor=pointer]
+      - generic [ref=e23]: ✅ 抓取 69 条，新增 69 条
+    - generic [ref=e24]:
+      - generic [ref=e266]:
+        - generic [ref=e267]:
+          - generic [ref=e268]: 待分析
+          - generic [ref=e269]: 虎嗅精选
+          - generic [ref=e270]: "6"
+        - generic [ref=e271]: 6000万美元买世界杯转播权，值吗？
+        - button "🕸️ 在图谱查看" [ref=e273] [cursor=pointer]
+      - generic [ref=e274]:
+        - generic [ref=e275]:
+          - generic [ref=e276]: 待分析
+          - generic [ref=e277]: 虎嗅精选
+          - generic [ref=e278]: "6"
+        - generic [ref=e279]: 5年后实现等效1.4纳米？美国顶尖芯片学者解读华为“韬定律”：某些维度可能具备更短研发周期，暴露现在先进芯片某些方面的局限
+        - button "🕸️ 在图谱查看" [ref=e281] [cursor=pointer]
+      - generic [ref=e282]:
+        - generic [ref=e283]:
+          - generic [ref=e284]: 待分析
+          - generic [ref=e285]: 虎嗅精选
+          - generic [ref=e286]: "6"
+        - generic [ref=e287]: Lululemon：创始人炮轰、业绩稀烂，换帅救得起小黑裤？
+        - button "🕸️ 在图谱查看" [ref=e289] [cursor=pointer]
+      - generic [ref=e290]:
+        - generic [ref=e291]:
+          - generic [ref=e292]: 待分析
+          - generic [ref=e293]: Hacker News
+          - generic [ref=e294]: "6"
+        - generic [ref=e295]: What happens if Japan takes in zero immigrants?
+        - button "🕸️ 在图谱查看" [ref=e297] [cursor=pointer]
+      - generic [ref=e298]:
+        - generic [ref=e299]:
+          - generic [ref=e300]: 待分析
+          - generic [ref=e301]: 虎嗅精选
+          - generic [ref=e302]: "5.5"
+        - generic [ref=e303]: 奔腾下、悦意上，一汽新能源刮骨疗毒
+        - button "🕸️ 在图谱查看" [ref=e305] [cursor=pointer]
+      - generic [ref=e306]:
+        - generic [ref=e307]:
+          - generic [ref=e308]: 待分析
+          - generic [ref=e309]: 虎嗅精选
+          - generic [ref=e310]: "5.5"
+        - generic [ref=e311]: 量子计算最大IPO来了
+        - button "🕸️ 在图谱查看" [ref=e313] [cursor=pointer]
+      - generic [ref=e314]:
+        - generic [ref=e315]:
+          - generic [ref=e316]: 待分析
+          - generic [ref=e317]: 虎嗅精选
+          - generic [ref=e318]: "5"
+        - generic [ref=e319]: 微信AI Agent，腾讯撬动估值的新起点
+        - button "🕸️ 在图谱查看" [ref=e321] [cursor=pointer]
+      - generic [ref=e322]:
+        - generic [ref=e323]:
+          - generic [ref=e324]: 待分析
+          - generic [ref=e325]: 虎嗅精选
+          - generic [ref=e326]: "5"
+        - generic [ref=e327]: 充满反讽攻击性的“山姆文学”，终于在山东进化为完全体
+        - button "🕸️ 在图谱查看" [ref=e329] [cursor=pointer]
+      - generic [ref=e330]:
+        - generic [ref=e331]:
+          - generic [ref=e332]: 待分析
+          - generic [ref=e333]: Hacker News
+          - generic [ref=e334]: "5"
+        - generic [ref=e335]: Azure Linux 4.0 is Microsoft's first general-purpose Linux
+        - button "🕸️ 在图谱查看" [ref=e337] [cursor=pointer]
+      - generic [ref=e338]:
+        - generic [ref=e339]:
+          - generic [ref=e340]: 待分析
+          - generic [ref=e341]: Hacker News
+          - generic [ref=e342]: "5"
+        - generic [ref=e343]: The Causes of Long Covid
+        - button "🕸️ 在图谱查看" [ref=e345] [cursor=pointer]
+      - generic [ref=e346]:
+        - generic [ref=e347]:
+          - generic [ref=e348]: 待分析
+          - generic [ref=e349]: Hacker News
+          - generic [ref=e350]: "5"
+        - generic [ref=e351]: "CEO to staff: You're not getting a raise. We're spending on AI instead"
+        - button "🕸️ 在图谱查看" [ref=e353] [cursor=pointer]
+      - generic [ref=e354]:
+        - generic [ref=e355]:
+          - generic [ref=e356]: 待分析
+          - generic [ref=e357]: Hacker News
+          - generic [ref=e358]: "5"
+        - generic [ref=e359]: Meta enables ADB on deprecated Portal devices [video]
+        - button "🕸️ 在图谱查看" [ref=e361] [cursor=pointer]
+      - generic [ref=e362]:
+        - generic [ref=e363]:
+          - generic [ref=e364]: 待分析
+          - generic [ref=e365]: Hacker News
+          - generic [ref=e366]: "5"
+        - generic [ref=e367]: SpaceX, Other Mega IPOs Denied Fast Index Entry by S&P
+        - button "🕸️ 在图谱查看" [ref=e369] [cursor=pointer]
+      - generic [ref=e370]:
+        - generic [ref=e371]:
+          - generic [ref=e372]: 待分析
+          - generic [ref=e373]: The Guardian
+          - generic [ref=e374]: "5"
+        - generic [ref=e375]: "‘Unpredictable and extreme’: Asia braces for El Niño"
+        - button "🕸️ 在图谱查看" [ref=e377] [cursor=pointer]
+      - generic [ref=e378]:
+        - generic [ref=e379]:
+          - generic [ref=e380]: 待分析
+          - generic [ref=e381]: 虎嗅精选
+          - generic [ref=e382]: "4.5"
+        - generic [ref=e383]: DAU的一生
+        - button "🕸️ 在图谱查看" [ref=e385] [cursor=pointer]
+      - generic [ref=e386]:
+        - generic [ref=e387]:
+          - generic [ref=e388]: 待分析
+          - generic [ref=e389]: 虎嗅精选
+          - generic [ref=e390]: "4"
+        - generic [ref=e391]: 豆包向左，微信向右
+        - button "🕸️ 在图谱查看" [ref=e393] [cursor=pointer]
+      - generic [ref=e394]:
+        - generic [ref=e395]:
+          - generic [ref=e396]: 待分析
+          - generic [ref=e397]: 虎嗅精选
+          - generic [ref=e398]: "6.3"
+        - generic [ref=e399]: 广东人严选的“省椅”，拯救多少打工人的屁股？
+        - button "🕸️ 在图谱查看" [ref=e401] [cursor=pointer]
+      - generic [ref=e402]:
+        - generic [ref=e403]:
+          - generic [ref=e404]: 待分析
+          - generic [ref=e405]: 虎嗅精选
+          - generic [ref=e406]: "6"
+        - generic [ref=e407]: AI营收暴涨143%，博通股价为何暴跌？
+        - button "🕸️ 在图谱查看" [ref=e409] [cursor=pointer]
+      - generic [ref=e410]:
+        - generic [ref=e411]:
+          - generic [ref=e412]: 待分析
+          - generic [ref=e413]: 虎嗅精选
+          - generic [ref=e414]: "6"
+        - generic [ref=e415]: 从2.36万跨省追债到190元榴莲千里维权，谁在“奖励”白嫖党们？
+        - button "🕸️ 在图谱查看" [ref=e417] [cursor=pointer]
+      - generic [ref=e418]:
+        - generic [ref=e419]:
+          - generic [ref=e420]: 待分析
+          - generic [ref=e421]: 虎嗅精选
+          - generic [ref=e422]: "5.5"
+        - generic [ref=e423]: 又横，又怂，又菜的张CEO
+        - button "🕸️ 在图谱查看" [ref=e425] [cursor=pointer]
+      - generic [ref=e426]:
+        - generic [ref=e427]:
+          - generic [ref=e428]: 待分析
+          - generic [ref=e429]: 虎嗅精选
+          - generic [ref=e430]: "5.3"
+        - generic [ref=e431]: 底层50%只握2.5%财富，AI正在重写财富分配规则
+        - button "🕸️ 在图谱查看" [ref=e433] [cursor=pointer]
+      - generic [ref=e434]:
+        - generic [ref=e435]:
+          - generic [ref=e436]: 待分析
+          - generic [ref=e437]: 虎嗅精选
+          - generic [ref=e438]: "5.3"
+        - generic [ref=e439]: AI 原生研发落地实践：我用Spec-Kit 和BMAD 跑了一遍SDD
+        - button "🕸️ 在图谱查看" [ref=e441] [cursor=pointer]
+      - generic [ref=e442]:
+        - generic [ref=e443]:
+          - generic [ref=e444]: 待分析
+          - generic [ref=e445]: 虎嗅精选
+          - generic [ref=e446]: "5"
+        - generic [ref=e447]: 跟风“一人公司”：忙了半年，0收入
+        - button "🕸️ 在图谱查看" [ref=e449] [cursor=pointer]
+      - generic [ref=e450]:
+        - generic [ref=e451]:
+          - generic [ref=e452]: 待分析
+          - generic [ref=e453]: 虎嗅精选
+          - generic [ref=e454]: "5"
+        - generic [ref=e455]: 马斯克跑了，日系车冲进印度市场
+        - button "🕸️ 在图谱查看" [ref=e457] [cursor=pointer]
+      - generic [ref=e458]:
+        - generic [ref=e459]:
+          - generic [ref=e460]: 待分析
+          - generic [ref=e461]: 虎嗅精选
+          - generic [ref=e462]: "5"
+        - generic [ref=e463]: 中美市值前十：一张并不对等的榜单
+        - button "🕸️ 在图谱查看" [ref=e465] [cursor=pointer]
+      - generic [ref=e466]:
+        - generic [ref=e467]:
+          - generic [ref=e468]: 待分析
+          - generic [ref=e469]: Hacker News
+          - generic [ref=e470]: "5"
+        - generic [ref=e471]: Meta enables adb on deprecated Portal devices
+        - button "🕸️ 在图谱查看" [ref=e473] [cursor=pointer]
+      - generic [ref=e474]:
+        - generic [ref=e475]:
+          - generic [ref=e476]: 待分析
+          - generic [ref=e477]: Hacker News
+          - generic [ref=e478]: "5"
+        - generic [ref=e479]: Open Code Review – An AI-powered code review CLI tool
+        - button "🕸️ 在图谱查看" [ref=e481] [cursor=pointer]
+      - generic [ref=e482]:
+        - generic [ref=e483]:
+          - generic [ref=e484]: 待分析
+          - generic [ref=e485]: Hacker News
+          - generic [ref=e486]: "5"
+        - generic [ref=e487]: South Korean Forums Will Need to Scan Every Images with AI Censorship Tools
+        - button "🕸️ 在图谱查看" [ref=e489] [cursor=pointer]
+      - generic [ref=e490]:
+        - generic [ref=e491]:
+          - generic [ref=e492]: 待分析
+          - generic [ref=e493]: The Guardian
+          - generic [ref=e494]: "5"
+        - generic [ref=e495]: US imposes new sanctions on Cuban president and Castro family members
+        - button "🕸️ 在图谱查看" [ref=e497] [cursor=pointer]
+      - generic [ref=e498]:
+        - generic [ref=e499]:
+          - generic [ref=e500]: 待分析
+          - generic [ref=e501]: 虎嗅精选
+          - generic [ref=e502]: "4"
+        - generic [ref=e503]: 马斯克，大翻车
+        - button "🕸️ 在图谱查看" [ref=e505] [cursor=pointer]
